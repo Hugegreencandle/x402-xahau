@@ -26,7 +26,7 @@
 
 ## Positioning
 
-x402-xahau is the **provable spending-authority / agent-governance layer** for x402 on Xahau — not a general high-throughput facilitator. Its job is to make an AI agent's budget an **on-chain rule**: a [xahc](https://github.com/Hugegreencandle/xahc) guardrail Hook, **formally proven** by [xahc-prover](https://github.com/Hugegreencandle/xahc-prover), and readable live via `GET /policy/:account`. The agent **provably cannot overspend** — a governance/safety guarantee, not a throughput claim.
+x402-xahau is the **provable spending-authority / agent-governance layer** for x402 on Xahau — not a general high-throughput facilitator. Its job is to make an AI agent's budget an **on-chain rule**: a [xahc](https://github.com/Hugegreencandle/xahc) guardrail Hook, **formally proven** by [xahc-prover](https://github.com/Hugegreencandle/xahc-prover), and readable live via `GET /policy/:account`. While the guardrail Hook is installed, the agent **cannot overspend**, within the scope of its proof (see xahc-prover's scope and known-limitations notes): a governance/safety property, not a throughput claim.
 
 **On throughput, use a channel facilitator.** [Dhali](https://dhali.io) is the incumbent x402 facilitator on Xahau and uses **payment channels** (XRPL / Xahau / Ethereum PayChan) to settle micropayments off-chain — far higher API throughput than any on-chain, per-payment scheme can match. For raw pay-per-call volume, that is the right tool. x402-xahau settles **on-chain per payment** (`verify` + `submitAndWait`); it is deliberately not competing on throughput.
 
